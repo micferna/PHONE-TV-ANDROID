@@ -42,7 +42,7 @@ pub fn create_history(serial: &str, brand: &str, model: &str, display_name: &str
         brand: brand.to_string(),
         model: model.to_string(),
         display_name: display_name.to_string(),
-        first_seen: chrono::Local::now().format("%Y-%m-%d").to_string(),
+        first_seen: jiff::Zoned::now().strftime("%Y-%m-%d").to_string(),
         sessions: Vec::new(),
     };
     let _ = save_history(&history);

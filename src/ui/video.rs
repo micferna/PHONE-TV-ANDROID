@@ -57,8 +57,14 @@ pub fn draw_video(app: &mut PhoneTvApp, ui: &mut egui::Ui, ctx: &egui::Context) 
             ui.add_space(4.0);
 
             // Drag & drop support
-            let dropped_file =
-                ctx.input(|i| i.raw.dropped_files.first().and_then(|f| f.path.clone()));
+            let dropped_file = ctx.input(|i| {
+                i.raw
+                    .dropped_files
+                    .first()
+                    .map(|f| f.path().to_path_buf())
+                    // egui 0.36 hands back an empty path when there is none (web).
+                    .filter(|p| !p.as_os_str().is_empty())
+            });
             if let Some(path) = dropped_file {
                 app.file_path = path.display().to_string();
                 app.log(&format!("Fichier déposé: {}", app.file_path));

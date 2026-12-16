@@ -297,7 +297,7 @@ impl PhoneTvApp {
     }
 
     pub fn log(&mut self, msg: &str) {
-        let now = chrono::Local::now().format("%H:%M:%S").to_string();
+        let now = jiff::Zoned::now().strftime("%H:%M:%S").to_string();
         self.logs.push_back(format!("[{}] {}", now, msg));
         if self.logs.len() > 50 {
             self.logs.pop_front();

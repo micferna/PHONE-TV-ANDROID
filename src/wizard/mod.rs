@@ -212,7 +212,7 @@ pub fn trigger_cleaning(
 
     std::thread::spawn(move || {
         // Backup APKs of apps to be uninstalled (disable is reversible via pm enable)
-        let timestamp = chrono::Local::now().format("%Y%m%d_%H%M%S").to_string();
+        let timestamp = jiff::Zoned::now().strftime("%Y%m%d_%H%M%S").to_string();
         let backup_dir = backup::session_dir(&serial, &timestamp);
         let mut manifest = backup::BackupManifest {
             serial: serial.clone(),

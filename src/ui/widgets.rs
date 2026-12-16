@@ -65,7 +65,7 @@ pub fn screenshot_panel(
         {
             let default_name = format!(
                 "screenshot_{}.png",
-                chrono::Local::now().format("%Y%m%d_%H%M%S")
+                jiff::Zoned::now().strftime("%Y%m%d_%H%M%S")
             );
             if let Some(path) = rfd::FileDialog::new()
                 .add_filter("PNG", &["png"])

@@ -25,7 +25,7 @@ const WAKELOCK_ALERT_MS: u64 = 60_000;
 pub const MAX_ALERTS: usize = 200;
 
 fn now_hms() -> String {
-    chrono::Local::now().format("%H:%M:%S").to_string()
+    jiff::Zoned::now().strftime("%H:%M:%S").to_string()
 }
 
 fn alert(level: AlertLevel, message: String) -> MonitoringAlert {

@@ -1340,7 +1340,7 @@ fn draw_step_report(app: &mut PhoneTvApp, ui: &mut egui::Ui, _ctx: &egui::Contex
             let report = crate::wizard::report::build_markdown_report(&app.wizard);
             let default_name = format!(
                 "phone-tv-rapport_{}.md",
-                chrono::Local::now().format("%Y%m%d_%H%M%S")
+                jiff::Zoned::now().strftime("%Y%m%d_%H%M%S")
             );
             if let Some(path) = rfd::FileDialog::new()
                 .add_filter("Markdown", &["md"])
@@ -1424,7 +1424,7 @@ fn draw_step_report(app: &mut PhoneTvApp, ui: &mut egui::Ui, _ctx: &egui::Contex
             };
 
             let session = crate::history::types::CleanSession {
-                date: chrono::Local::now().format("%Y-%m-%d %H:%M").to_string(),
+                date: jiff::Zoned::now().strftime("%Y-%m-%d %H:%M").to_string(),
                 android_version: info.android_version.clone(),
                 security_patch: info.security_patch.clone(),
                 score_before,

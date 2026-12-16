@@ -1,4 +1,4 @@
-use chrono::{Datelike, NaiveDate};
+use jiff::civil::Date;
 
 /// One published Android Security Bulletin.
 pub struct Bulletin {
@@ -99,11 +99,11 @@ pub struct BulletinGap {
 /// Given a device security patch level (YYYY-MM-DD), compute how many monthly
 /// bulletins have been released since (strictly newer than the device patch).
 pub fn bulletins_behind(device_patch_str: &str) -> Option<BulletinGap> {
-    let patch = NaiveDate::parse_from_str(device_patch_str.trim(), "%Y-%m-%d").ok()?;
+    let patch = Date::strptime("%Y-%m-%d", device_patch_str.trim()).ok()?;
     let mut missed: Vec<&Bulletin> = BULLETINS
         .iter()
         .filter(|b| {
-            NaiveDate::parse_from_str(b.date, "%Y-%m-%d")
+            Date::strptime("%Y-%m-%d", b.date)
                 .map(|d| d > patch)
                 .unwrap_or(false)
         })
@@ -124,6 +124,5 @@ pub fn bulletins_behind(device_patch_str: &str) -> Option<BulletinGap> {
 /// Returns a YYYY-MM string for "right now", used to flag stale BULLETINS data.
 #[allow(dead_code)]
 pub fn current_year_month() -> String {
-    let now = chrono::Local::now().date_naive();
-    format!("{:04}-{:02}", now.year(), now.month())
+    jiff::Zoned::now().strftime("%Y-%m").to_string()
 }
