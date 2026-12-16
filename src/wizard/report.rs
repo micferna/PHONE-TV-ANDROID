@@ -2,7 +2,7 @@ use crate::wizard::types::WizardState;
 
 pub fn build_markdown_report(state: &WizardState) -> String {
     let mut out = String::new();
-    let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S");
+    let now = jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S");
 
     out.push_str("# Rapport d'audit Phone-TV\n\n");
     out.push_str(&format!("_Genere le {}_\n\n", now));

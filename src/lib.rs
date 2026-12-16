@@ -3,6 +3,7 @@ pub mod app;
 pub mod backup;
 pub mod brands;
 pub mod config;
+pub mod gpu;
 pub mod history;
 pub mod llm;
 pub mod pentest;

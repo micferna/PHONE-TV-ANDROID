@@ -10,16 +10,21 @@ readme = "README.md"
 autobenches = false
 
 [dependencies]
-eframe = "0.35"
-egui_extras = { version = "0.35", features = ["all_loaders"] }
+# Default features are dropped to keep unmaintained crates out of the tree, which
+# CI's `cargo audit --deny warnings` rejects: `accesskit` pulls zbus/zvariant
+# (RUSTSEC-2026-0370/0371/0372) and winit's default Wayland decorations pull
+# ab_glyph -> ttf-parser (RUSTSEC-2026-0192). The trade-off is no screen-reader
+# bridge, and Wayland title bars without the title text.
+eframe = { version = "0.36", default-features = false, features = ["default_fonts", "links", "wayland", "x11", "wgpu"] }
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita-notitle"] }
+egui_extras = { version = "0.36", features = ["all_loaders"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
-dirs = "6.0"
-anyhow = "1.0"
+dirs = "7.0"
 rfd = "0.17"
 arboard = "3"
 serde = { version = "1", features = ["derive"] }
 toml = "1.1"
-chrono = "0.4"
+jiff = "0.2"
 reqwest = { version = "0.13", features = ["json", "rustls", "blocking", "gzip", "brotli", "deflate"] }
 serde_json = "1"
 

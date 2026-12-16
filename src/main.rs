@@ -1,5 +1,5 @@
 use eframe::egui;
-use phone_tv::{app, config, theme};
+use phone_tv::{app, config, gpu, theme};
 
 fn main() -> eframe::Result<()> {
     let settings = config::load_settings();
@@ -10,6 +10,8 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([win_size.0, win_size.1])
             .with_title("Phone-TV"),
+        // Stay off the discrete GPU: it froze PRIME-driven second monitors.
+        wgpu_options: gpu::wgpu_options(),
         ..Default::default()
     };
 

@@ -556,7 +556,7 @@ pub fn draw_phone(app: &mut PhoneTvApp, ui: &mut egui::Ui, ctx: &egui::Context) 
             {
                 let default_name = format!(
                     "phone-tv-rec_{}.mp4",
-                    chrono::Local::now().format("%Y%m%d_%H%M%S")
+                    jiff::Zoned::now().strftime("%Y%m%d_%H%M%S")
                 );
                 let path = rfd::FileDialog::new()
                     .add_filter("MP4", &["mp4"])

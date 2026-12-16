@@ -49,7 +49,7 @@ pub fn add_entry(brand_name: &str, entry: BloatwareEntry) -> bool {
                 brand: brand_name.to_lowercase(),
                 display_name: brand_name.to_string(),
                 prefixes: Vec::new(),
-                last_updated: chrono::Local::now().format("%Y-%m-%d").to_string(),
+                last_updated: jiff::Zoned::now().strftime("%Y-%m-%d").to_string(),
             },
             bloatware: Vec::new(),
         },
@@ -58,7 +58,7 @@ pub fn add_entry(brand_name: &str, entry: BloatwareEntry) -> bool {
         return true;
     }
     db.bloatware.push(entry);
-    db.meta.last_updated = chrono::Local::now().format("%Y-%m-%d").to_string();
+    db.meta.last_updated = jiff::Zoned::now().strftime("%Y-%m-%d").to_string();
     save_brand(&db)
 }
 
