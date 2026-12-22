@@ -17,7 +17,7 @@ autobenches = false
 # bridge, and Wayland title bars without the title text.
 eframe = { version = "0.36", default-features = false, features = ["default_fonts", "links", "wayland", "x11", "wgpu"] }
 winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita-notitle"] }
-egui_extras = { version = "0.36", features = ["all_loaders"] }
+egui_extras = { version = "0.38", features = ["all_loaders"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 dirs = "7.0"
 rfd = "0.17"
